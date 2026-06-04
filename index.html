@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Servicio Flores Mecánica Automotriz — Toluca</title>
+  <meta name="description" content="Servicio Flores, mecánica automotriz en Toluca con Eduardo Flores al frente. Trato cercano, honesto y trabajo de calidad. 4.7★ en Google."/>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --ink:#07060d; --ink2:#0e0c1a; --ink3:#161228;
+      --indigo:#6366f1; --indigo2:#818cf8; --pink:#ec4899; --pink2:#f472b6;
+      --border:rgba(99,102,241,.2); --txt:rgba(255,255,255,.80); --muted:rgba(255,255,255,.44);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Jost',sans-serif;background:var(--ink);color:var(--txt);overflow-x:hidden}
+    a{text-decoration:none}
+    ::selection{background:var(--indigo);color:#fff}
+    ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(var(--indigo),var(--pink));border-radius:10px}
+
+    #nav{position:fixed;top:0;width:100%;z-index:900;transition:.4s;padding:22px 6%}
+    #nav.on{background:rgba(7,6,13,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:13px 6%}
+    .nav-in{display:flex;align-items:center;justify-content:space-between}
+    .nav-logo-sub{font-size:.5rem;letter-spacing:4px;color:var(--pink2);text-transform:uppercase;display:block}
+    .nav-logo-name{font-family:'Bodoni Moda',serif;font-size:1.4rem;font-weight:500;letter-spacing:1px;color:#fff;display:block}
+    .nav-logo-name em{color:var(--indigo2);font-style:italic}
+    nav ul{list-style:none;display:flex;gap:30px}
+    nav ul li a{color:var(--muted);font-size:.62rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;transition:.25s}
+    nav ul li a:hover{color:var(--indigo2)}
+    .nav-cta{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(120deg,var(--indigo),var(--pink));padding:11px 24px;transition:.25s;border-radius:30px}
+    .nav-cta:hover{transform:translateY(-2px)}
+
+    /* HERO centered minimal */
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:130px 6% 70px}
+    .hero-glow{position:absolute;border-radius:50%;filter:blur(150px)}
+    .hero-glow.a{width:560px;height:560px;background:var(--indigo);opacity:.22;top:-160px;left:8%}
+    .hero-glow.b{width:480px;height:480px;background:var(--pink);opacity:.16;bottom:-160px;right:8%}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 45%,#000,transparent 72%);opacity:.5}
+    .hero-cnt{position:relative;z-index:2;max-width:780px}
+    .rate-badge{display:inline-flex;align-items:center;gap:9px;background:var(--ink2);border:1px solid var(--border);padding:9px 18px;border-radius:30px;margin-bottom:24px}
+    .rate-badge .stars{color:#fbbf24;font-size:.72rem}.rate-badge b{color:#fff;font-size:.82rem}.rate-badge span{color:var(--muted);font-size:.72rem}
+    .hero-eye{font-size:.6rem;letter-spacing:5px;color:var(--pink2);text-transform:uppercase;display:block;margin-bottom:18px;font-weight:600}
+    .hero h1{font-family:'Bodoni Moda',serif;font-size:clamp(2.6rem,7vw,5.4rem);font-weight:400;line-height:1.05;color:#fff;margin-bottom:22px}
+    .hero h1 em{font-style:italic;background:linear-gradient(120deg,var(--indigo2),var(--pink2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-p{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.64);line-height:1.9;max-width:540px;margin:0 auto 36px}
+    .hero-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+    .btn-pri{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--indigo),var(--pink));color:#fff;font-size:.64rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:16px 34px;transition:.3s;border-radius:30px}
+    .btn-pri:hover{transform:translateY(-3px);box-shadow:0 16px 34px -14px var(--indigo)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.26);color:#fff;font-size:.64rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:16px 34px;transition:.3s;border-radius:30px}
+    .btn-ghost:hover{border-color:var(--indigo2);color:var(--indigo2)}
+
+    .sec{padding:104px 6%}
+    .pre{display:flex;align-items:center;gap:12px;margin-bottom:14px}.pre.c{justify-content:center}
+    .pre .l{width:28px;height:1px;background:var(--indigo2)}
+    .pre span{font-size:.58rem;letter-spacing:4px;color:var(--pink2);text-transform:uppercase;font-weight:600}
+    .sh{font-family:'Bodoni Moda',serif;font-size:clamp(2rem,4.6vw,3.4rem);font-weight:400;line-height:1.12;color:#fff;margin-bottom:16px}
+    .sh em{font-style:italic;color:var(--indigo2)}
+    .sp{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.54);line-height:2;max-width:520px}
+    .reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.up{opacity:1;transform:none}
+
+    /* NOSOTROS offset */
+    #nosotros{background:var(--ink2)}
+    .nos{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+    .nos-img{height:460px;border-radius:16px;overflow:hidden;border:1px solid var(--border);position:relative}
+    .nos-img img{width:100%;height:100%;object-fit:cover}
+    .nos-img .tag{position:absolute;bottom:16px;left:16px;background:linear-gradient(120deg,var(--indigo),var(--pink));color:#fff;padding:9px 16px;border-radius:8px;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+    .nos p{color:rgba(255,255,255,.6);line-height:2;margin-bottom:18px;font-weight:300;font-size:.95rem}
+    @media(max-width:860px){.nos{grid-template-columns:1fr;gap:36px}.nos-img{height:340px}}
+
+    /* SERVICIOS list 2col */
+    #servicios{background:var(--ink)}
+    .slist{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;margin-top:48px}
+    .sl{display:flex;gap:18px;padding:24px 0;border-bottom:1px solid var(--border);transition:.3s;align-items:flex-start}
+    .sl:hover{padding-left:8px}
+    .sl .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(99,102,241,.12);display:flex;align-items:center;justify-content:center;color:var(--indigo2)}
+    .sl h3{font-size:.92rem;color:#fff;margin-bottom:4px;font-weight:600}
+    .sl p{font-size:.78rem;color:var(--muted);line-height:1.6}
+    .svc-note{font-size:.72rem;color:var(--muted);margin-top:24px;font-style:italic}
+    @media(max-width:760px){.slist{grid-template-columns:1fr;gap:0}}
+
+    /* RESEÑAS */
+    #resenas{background:var(--ink2)}
+    .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+    .rev{background:var(--ink);border:1px solid var(--border);border-radius:14px;padding:30px 26px;transition:.3s}
+    .rev:hover{border-color:var(--pink)}
+    .rev .gq{color:var(--pink2);font-size:1.4rem;margin-bottom:8px}
+    .rev .stars{color:#fbbf24;font-size:.62rem;margin-bottom:14px}
+    .rev p{font-size:.85rem;color:rgba(255,255,255,.74);line-height:1.75;margin-bottom:20px;font-weight:300}
+    .rev .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:16px}
+    .rev .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--indigo),var(--pink));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.85rem}
+    .rev .nm{font-size:.8rem;color:#fff;font-weight:500}.rev .mt{font-size:.6rem;color:var(--muted)}
+    @media(max-width:860px){.rev-grid{grid-template-columns:1fr}}
+
+    .band{position:relative;overflow:hidden;padding:110px 6%;text-align:center}
+    .band-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1700&q=80') center/cover fixed}
+    .band-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,13,.9),rgba(7,6,13,.82))}
+    .band-cnt{position:relative;z-index:2;max-width:680px;margin:0 auto}
+    .band p{font-size:.92rem;color:rgba(255,255,255,.64);line-height:1.9;margin:0 auto 30px;max-width:560px}
+
+    #contacto{background:var(--ink)}
+    .cg{display:grid;grid-template-columns:1fr 1.6fr;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:50px}
+    .cg-l{padding:46px 40px;background:var(--ink2)}
+    .ci{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+    .ci i{color:var(--indigo2);font-size:.95rem;margin-top:3px;width:20px}
+    .ci h5{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--pink2);margin-bottom:3px}
+    .ci p,.ci a{font-size:.84rem;color:var(--muted);font-weight:300}.ci a:hover{color:var(--indigo2)}
+    .cg-r{min-height:420px;display:flex}.cg-r iframe{flex:1;border:0;filter:grayscale(20%) brightness(.82) invert(.9) hue-rotate(210deg)}
+    @media(max-width:860px){.cg{grid-template-columns:1fr}}
+
+    footer{background:#05040a;border-top:1px solid var(--border);padding:60px 6% 30px}
+    .ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:40px;border-bottom:1px solid var(--border)}
+    .ft .fl-n{font-family:'Bodoni Moda',serif;font-size:1.35rem;color:#fff;margin-bottom:10px}.ft .fl-n em{color:var(--indigo2);font-style:italic}
+    .ft p{font-size:.8rem;color:var(--muted);max-width:280px;line-height:1.8;font-weight:300}
+    .soc{display:flex;gap:10px;margin-top:18px}
+    .soc a{width:36px;height:36px;border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.3s}
+    .soc a:hover{background:linear-gradient(120deg,var(--indigo),var(--pink));color:#fff;border-color:transparent}
+    .fcol h4{font-family:'Bodoni Moda',serif;font-size:.95rem;color:#fff;margin-bottom:14px}
+    .fcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .fcol a{color:var(--muted);font-size:.8rem;font-weight:300}.fcol a:hover{color:var(--indigo2)}
+    .ft-bot{padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .ft-bot p{font-size:.7rem;color:rgba(255,255,255,.25)}.ft-bot a{color:var(--indigo2)}
+
+    .wa{position:fixed;bottom:26px;right:26px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:800;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:.2s;animation:waP 2.4s infinite}
+    .wa:hover{transform:scale(1.1)}
+    @keyframes waP{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+    @media(max-width:900px){nav ul{display:none}}
+  </style>
+</head>
+<body>
+
+<nav id="nav"><div class="nav-in">
+  <a href="#inicio" class="nav-logo"><span class="nav-logo-sub">Mecánica Automotriz · Toluca</span><span class="nav-logo-name">Servicio <em>Flores</em></span></a>
+  <ul>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/527224051005" target="_blank" class="nav-cta">Cotiza ahora</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="hero-glow a"></div><div class="hero-glow b"></div><div class="hero-grid"></div>
+  <div class="hero-cnt reveal">
+    <div class="rate-badge"><span class="stars">★★★★★</span><b>4.7</b><span>· 39 reseñas en Google</span></div>
+    <span class="hero-eye">Toluca · Con Eduardo Flores al frente</span>
+    <h1>Mecánica que<br/>puedes <em>confiar</em></h1>
+    <p class="hero-p">Tu taller de mecánica automotriz con el cuidado de un taller familiar y la experiencia de profesionales. Trato cercano, honesto y trabajo garantizado.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/527224051005" target="_blank" class="btn-pri"><i class="fab fa-whatsapp"></i> Cotiza ahora</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+  </div>
+</header>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="sec">
+  <div class="nos">
+    <div class="nos-img reveal"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=900&q=80" alt="Servicio Flores"/><div class="tag">Atención personalizada</div></div>
+    <div class="reveal">
+      <div class="pre"><div class="l"></div><span>Quiénes somos</span></div>
+      <h2 class="sh">Atención cercana,<br/>trabajo <em>confiable</em></h2>
+      <p>En Servicio Flores atendemos tu auto con el cuidado de un taller familiar y la experiencia de profesionales. Nuestros clientes destacan el trato amable de Eduardo Flores y la honestidad en cada reparación.</p>
+      <p>Te explicamos cada trabajo con claridad para que tomes la mejor decisión por tu vehículo, con un trato accesible y entrega en tiempo.</p>
+      <a href="#contacto" class="btn-pri" style="margin-top:10px"><i class="fas fa-screwdriver-wrench"></i> Agenda tu cita</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="sec">
+  <div class="reveal">
+    <div class="pre"><div class="l"></div><span>Servicios</span></div>
+    <h2 class="sh">Mecánica para tu <em>vehículo</em></h2>
+  </div>
+  <div class="slist">
+    <div class="sl reveal"><div class="ic"><i class="fas fa-oil-can"></i></div><div><h3>Cambio de Aceite</h3><p>Aceite y filtro de calidad para tu motor.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-gauge-high"></i></div><div><h3>Afinación</h3><p>Menor y mayor para recuperar potencia.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-car-burst"></i></div><div><h3>Sistema de Frenos</h3><p>Balatas, discos y líquido para frenar seguro.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-car-side"></i></div><div><h3>Suspensión y Dirección</h3><p>Amortiguadores, rótulas y terminales.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-bolt"></i></div><div><h3>Sistema Eléctrico</h3><p>Alternador, marcha, batería y diagnóstico.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-temperature-half"></i></div><div><h3>Enfriamiento</h3><p>Radiador, bomba de agua y anticongelante.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-gears"></i></div><div><h3>Reparación de Motor</h3><p>Juntas, empaques y reparación mayor.</p></div></div>
+    <div class="sl reveal"><div class="ic"><i class="fas fa-magnifying-glass-chart"></i></div><div><h3>Diagnóstico</h3><p>Detectamos la falla y te explicamos todo.</p></div></div>
+  </div>
+  <p class="svc-note">* Cotiza sin compromiso. Agenda tu cita y te damos un diagnóstico claro de tu vehículo.</p>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" class="sec">
+  <div class="reveal" style="text-align:center">
+    <div class="pre c"><div class="l"></div><span>Opiniones reales de Google</span><div class="l"></div></div>
+    <h2 class="sh">4.7 ★ · clientes que <em>regresan</em></h2>
+    <p class="sp" style="margin:0 auto;text-align:center">39 reseñas reales. Esto es lo que dicen quienes confían su auto a Eduardo Flores.</p>
+  </div>
+  <div class="rev-grid reveal">
+    <div class="rev"><div class="gq"><i class="fas fa-quote-left"></i></div><div class="stars">★★★★★</div>
+      <p>Me gustó el trato amistoso de Eduardo Flores y el costo de la reparación fue razonable; la reparación resultó efectiva. Se los recomiendo.</p>
+      <div class="who"><div class="av">J</div><div><div class="nm">José Antonio Garciarivas</div><div class="mt">Local Guide · Google · hace 2 años</div></div></div>
+    </div>
+    <div class="rev"><div class="gq"><i class="fas fa-quote-left"></i></div><div class="stars">★★★★★</div>
+      <p>Excelente atención por parte del mecánico Eduardo Flores, accesible y honesto, muy buen trabajo.</p>
+      <div class="who"><div class="av">V</div><div><div class="nm">Violeta Flores</div><div class="mt">Google · hace 1 año</div></div></div>
+    </div>
+    <div class="rev"><div class="gq"><i class="fas fa-quote-left"></i></div><div class="stars">★★★★★</div>
+      <p>Excelente servicio, lo recomiendo ampliamente. 🙏✨</p>
+      <div class="who"><div class="av">J</div><div><div class="nm">Jacky Morales Vargas</div><div class="mt">Google · hace 8 meses</div></div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:34px" class="reveal"><a href="https://maps.app.goo.gl/C2NL2jYurDme6ZFd7" target="_blank" class="btn-ghost"><i class="fab fa-google"></i> Ver las 39 reseñas en Google</a></div>
+</section>
+
+<!-- BAND -->
+<section class="band">
+  <div class="band-bg"></div><div class="band-veil"></div>
+  <div class="band-cnt reveal">
+    <div class="pre c"><div class="l"></div><span>Tu auto bien atendido</span><div class="l"></div></div>
+    <h2 class="sh">Sin <em>complicaciones</em></h2>
+    <p>Agenda tu cita y déjalo en manos de quien sabe. Trato cercano y trabajo confiable.</p>
+    <a href="https://wa.me/527224051005" target="_blank" class="btn-pri"><i class="fab fa-whatsapp"></i> Cotiza ahora</a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="sec">
+  <div class="reveal">
+    <div class="pre"><div class="l"></div><span>Visítanos</span></div>
+    <h2 class="sh">Estamos en <em>Toluca</em></h2>
+  </div>
+  <div class="cg reveal">
+    <div class="cg-l">
+      <div class="ci"><i class="fas fa-map-marker-alt"></i><div><h5>Dirección</h5><p>J. Ma. Morelos y Pavón 2, Santa Ana Tlapaltitlán, 50160 Toluca de Lerdo, Méx.</p></div></div>
+      <div class="ci"><i class="fas fa-clock"></i><div><h5>Horario</h5><p>Abierto · cierra a las 6:00 p.m. <a href="https://maps.app.goo.gl/C2NL2jYurDme6ZFd7" target="_blank" style="color:var(--indigo2)">(ver en Google)</a></p></div></div>
+      <div class="ci"><i class="fas fa-phone-alt"></i><div><h5>Teléfono</h5><a href="tel:+527224051005">722 405 1005</a></div></div>
+      <div class="ci"><i class="fab fa-whatsapp"></i><div><h5>WhatsApp</h5><a href="https://wa.me/527224051005" target="_blank">Escríbenos para cotizar</a></div></div>
+      <a href="https://maps.app.goo.gl/C2NL2jYurDme6ZFd7" target="_blank" class="btn-pri" style="margin-top:6px"><i class="fas fa-map"></i> Cómo llegar</a>
+    </div>
+    <div class="cg-r"><iframe src="https://www.google.com/maps?q=Servicio+Flores+Mecanica+Automotriz+Toluca&output=embed" width="100%" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fl-n">Servicio <em>Flores</em></div>
+      <p>Mecánica automotriz en Toluca con trato cercano y honesto. Con Eduardo Flores y su equipo al frente.</p>
+      <div class="soc">
+        <a href="https://wa.me/527224051005" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+527224051005" aria-label="Teléfono"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://maps.app.goo.gl/C2NL2jYurDme6ZFd7" target="_blank" aria-label="Mapa"><i class="fas fa-map-marker-alt"></i></a>
+      </div>
+    </div>
+    <div class="fcol"><h4>Servicios</h4><ul><li><a href="#servicios">Afinación</a></li><li><a href="#servicios">Frenos</a></li><li><a href="#servicios">Motor</a></li><li><a href="#servicios">Diagnóstico</a></li></ul></div>
+    <div class="fcol"><h4>Navega</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div class="fcol"><h4>Contacto</h4><ul><li><a href="tel:+527224051005">722 405 1005</a></li><li><a href="https://wa.me/527224051005" target="_blank">WhatsApp</a></li><li><a href="https://maps.app.goo.gl/C2NL2jYurDme6ZFd7" target="_blank">Google Maps</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><p>© 2026 Servicio Flores Mecánica Automotriz. Todos los derechos reservados.</p><p>Hecho por <a href="https://nexovastudio.co" target="_blank">NexoVa Studio</a></p></div>
+</footer>
+
+<a href="https://wa.me/527224051005" class="wa" target="_blank" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('on',scrollY>60)});
+var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('up')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+</script>
+</body>
+</html>
